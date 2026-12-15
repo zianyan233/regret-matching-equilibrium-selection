@@ -1,5 +1,4 @@
-name = "regret_selection"
-version = "1.0.0"
+name = "RegretSelection"
 defaultTargets = ["RegretSelection"]
 
 [[require]]

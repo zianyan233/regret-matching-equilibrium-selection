@@ -1,9 +1,0 @@
-ℹ [1667/1668] Built RegretSelection (33s)
-info: RegretSelection.lean:253:0: 'RegretSelection.column_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: RegretSelection.lean:254:0: 'RegretSelection.nash_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: RegretSelection.lean:255:0: 'RegretSelection.cumulative_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: RegretSelection.lean:256:0: 'RegretSelection.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: RegretSelection.lean:257:0: 'RegretSelection.average_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: RegretSelection.lean:258:0: 'RegretSelection.all_equilibria' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: RegretSelection.lean:259:0: 'RegretSelection.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (1668 jobs).

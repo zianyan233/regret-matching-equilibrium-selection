@@ -1,11 +1,12 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
 
 /-!
 # Dependence of regret matching on the initial strategy
@@ -15,6 +16,8 @@ The row payoff matrix has rows (0,4,-1), (0,-1,4), (-3,3,3).
 Indices in Lean start at zero. The initial profile is play 0, and
 the state indexed by n includes plays 0 through n.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace RegretSelection
@@ -250,11 +253,4 @@ theorem counterexample :
   ⟨no_common_limit average (fun _ hp => average_limit hp),
    no_common_limit play (fun _ hp => play_limit hp)⟩
 
-#print axioms column_identity
-#print axioms nash_iff
-#print axioms cumulative_eq_sum
-#print axioms invariant
-#print axioms average_formula
-#print axioms all_equilibria
-#print axioms counterexample
 end RegretSelection

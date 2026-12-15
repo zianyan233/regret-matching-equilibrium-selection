@@ -1,17 +1,11 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite it as follows."
-title: "Regret Matching Can Select Every Point of an Equilibrium Segment"
+message: "Please cite this preprint if you use its analysis or artifacts."
+title: "Equilibrium Selection by the First Round of Regret Matching"
 type: software
 authors:
   - family-names: Wang
     given-names: Yuanhongde
-    alias: zianyan233
+    orcid: "https://orcid.org/0009-0002-0915-1481"
 license: MIT
-preferred-citation:
-  type: unpublished
-  status: preprint
-  title: "Regret Matching Can Select Every Point of an Equilibrium Segment"
-  authors:
-    - family-names: Wang
-      given-names: Yuanhongde
-  year: 2026
+version: "1.0.0"
+date-released: 2026-12-15

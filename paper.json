@@ -1,0 +1,24 @@
+{
+  "title": "Equilibrium Selection by the First Round of Regret Matching",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-15",
+  "status": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "In a 3×3 zero-sum game, ordinary simultaneous regret matching can select every point of the Nash equilibrium segment by varying only the column player’s first full-support strategy. Current and average play approach different equilibria from different starts, refuting the initialization-independent interpretation of ICML 2025 Conjecture 3.1. Each constructed trajectory still converges.",
+  "problemSources": [
+    {
+      "label": "ICML 2025 · Ju et al., §3.2, Conjecture 3.1",
+      "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/ju25b/ju25b.pdf#page=4"
+    }
+  ],
+  "verification": "Lean 4.33.1 checks the Nash segment, exact regret dynamics, convergence and distinct initialized limits; this does not cover Preference-CFR or an experimental claim.",
+  "aiDisclosure": "Generative AI assisted with argument, manuscript and verification; independent internal review was not external peer review."
+}
