@@ -1,0 +1,166 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=0.93in,bottom=0.95in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\definecolor{ink}{HTML}{174D60}
+\hypersetup{pdftitle={Equilibrium Selection by the First Round of Regret Matching},
+  pdfauthor={Yuanhongde Wang},pdfsubject={Computer Science and Game Theory (cs.GT)}}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\interval}{[1/5,4/5]}
+\newcommand{\heading}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip\noindent\ignorespaces}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Equilibrium selection by regret matching}
+\fancyhead[R]{\small Yuanhongde Wang}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Equilibrium Selection by the First Round\\[3pt]
+of Regret Matching\par}
+\vspace{9pt}
+{\large \href{https://orcid.org/0009-0002-0915-1481}{Yuanhongde Wang}}\\[3pt]
+{\small December 15, 2026}
+\end{center}
+
+\begin{abstract}
+In one $3\times3$ zero-sum game, the first mixed strategy of the column
+player can select every point of the Nash equilibrium segment under ordinary
+regret matching. The row player always starts uniformly, and both initial
+strategies have full support. Play reaches the selected profile in round
+two and remains there. The average converges to the same profile. This
+disproves the initialization independence proposed in Conjecture~3.1 of
+Ju et al.\ (ICML 2025).
+\end{abstract}
+
+\heading{1. The selection question}
+Ju et al.\ \cite[\S3.2]{Ju} ask whether regret matching (RM) selects
+a unique equilibrium from arbitrary initial strategies when the equilibrium
+set of a two-player zero-sum game is a convex polyhedron. The paragraph
+after the conjecture and the discussion of Kuhn poker in \cite[\S5.1]{Ju}
+specify the quantifier of interest. For a fixed game the limiting profile
+should be independent of the initial profile. Convergence of exploitability
+to zero alone leaves this question undecided.
+
+Write $s_t=(x_t,y_t)$ for the mixed profile played in round $t$. Row
+maximizes and column minimizes $u_t=x_t\T A y_t$. With zero prior
+regrets, the signed cumulative regrets through round $T$ are
+\[
+ R_T=\sum_{t=1}^T(Ay_t-u_t\one),\qquad
+ C_T=\sum_{t=1}^T(u_t\one-A\T x_t).
+\]
+For a vector $r$, normalize its positive part $r_+$ to have mass one,
+using the uniform distribution if the mass is zero. Write $M(r)$ for the
+result. Equations (4)--(5) in \cite{Ju} give
+$s_{T+1}=(M(R_T/T),M(C_T/T))$. Both players update simultaneously.
+We index the supplied initial profile by $1$, the first term of the
+regret sum. Since $M(\lambda r)=M(r)$ for $\lambda>0$, we can use the
+signed sums directly.
+
+\heading{2. A game and its Nash segment}
+Consider the row payoff matrix $A$ and profiles $E(p)$ given by
+\[
+ A=\begin{pmatrix}0&4&-1\\0&-1&4\\-3&3&3\end{pmatrix},
+ \qquad E(p)=\big((p,1-p,0),(1,0,0)\big).
+\]
+\begin{theorem}
+The Nash set is exactly $\{E(p):p\in\interval\}$. For each such $p$ there
+is a fully mixed initial profile, with uniform row strategy, for which
+$s_t=E(p)$ for every $t\ge2$ and $\bar s_T\to E(p)$.
+\end{theorem}
+
+\noindent\emph{Equilibrium set.}
+At any equilibrium $(x,y)$, testing the row deviation $(1/2,1/2,0)$ and
+the column deviation $(1,0,0)$ gives
+\[
+ 0\le \tfrac32(y_2+y_3)\le x\T Ay\le -3x_3\le0 .
+\]
+Thus the profile is $E(p)$ for some $p\in[0,1]$. Against its row
+mixture the columns yield $0,5p-1,4-5p$ to row. Column~1 minimizes
+exactly for $p\in\interval$. Both active rows maximize against column~1.
+Linearity covers mixed deviations, proving the claim. The segment is a
+convex polyhedron, and there is no pure saddle.
+
+\newpage
+\heading{3. Choosing the equilibrium}
+Against a uniform row strategy the three columns yield $(-1,2,2)$ to
+row. Assigning probability $2/3$ to column~1 forces the first payoff
+to zero. We can still split the remaining mass to obtain any desired
+first row regret $4y_2-y_3=p$. This gives
+\begin{equation}
+ S(p)=\left(\left(\tfrac13,\tfrac13,\tfrac13\right),
+   \left(\tfrac23,\tfrac{3p+1}{15},\tfrac{4-3p}{15}\right)\right).
+ \label{eq:seed}
+\end{equation}
+All six probabilities are positive throughout the closed interval, and
+each triple sums to one. Direct multiplication gives the following
+one-round increments. The column gains use the negative of the row payoff.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Played profile & Row payoff & Row regret increment & Column regret increment \\
+\midrule
+$S(p)$ & $0$ & $(p,1-p,-1)$ & $(1,-2,-2)$ \\
+$E(p)$ & $0$ & $(0,0,-3)$ & $(0,1-5p,5p-4)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\emph{Proof of the selection claim.}
+Start at $s_1=S(p)$. We claim that for $n=T-1\ge0$,
+\begin{align*}
+ R_T&=(p,1-p,-1-3n),\\
+ C_T&=(1,-2-n(5p-1),-2-n(4-5p)).
+\end{align*}
+The first line of the table establishes the base case. In these two
+vectors the positive parts are exactly the two strategies in $E(p)$.
+Their masses are one, so $s_{T+1}=E(p)$. The second line of the table
+now yields the formulas with $n$ increased by one. At either endpoint,
+one unused column has zero increment, but its cumulative regret stays
+at $-2$. The fallback rule is never invoked.
+
+The entire average profile is therefore
+\[
+ \bar s_T=\frac1T\sum_{t=1}^T s_t
+          =E(p)+\frac{S(p)-E(p)}{T}\longrightarrow E(p).
+\]
+This completes the proof of the theorem.\hfill$\square$
+
+\heading{4. Consequence for Conjecture 3.1}
+In \eqref{eq:seed}, taking $p=1/3$ and $2/3$ amounts to interchanging
+the last two column probabilities in $(10,2,3)/15$. With action labels
+fixed, the limiting probability of row~1 changes from $1/3$ to $2/3$.
+The same two initializations thus refute a common limit for both current
+and average strategies. The profile stays constant along each history
+even though its signed regret state continues to change. Restarting with
+the history erased would be a different operation. The example concerns
+ordinary RM in the motivation for Preference-CFR. It makes no claim
+about the preference-weighted algorithm.
+
+\medskip
+\noindent\textbf{Verification and disclosure.}
+The accompanying Lean~4 development proves the saddle characterization,
+regret recurrence, trajectory and limits over the reals. Python replays
+rational instances. Two SMT solvers check a separate invariant.
+Generative AI assisted with the argument, manuscript and verification.
+
+\begingroup\small
+\begin{thebibliography}{1}
+\bibitem{Ju}
+Q. Ju, T. Tellier, M. Sun, Z. Fang, and Y. Luo.
+\href{https://proceedings.mlr.press/v267/ju25b.html}{Preference-CFR: Beyond
+Nash equilibrium for better game strategies}.
+In \emph{Proceedings of the 42nd International Conference on Machine Learning},
+PMLR 267, pp.~28463--28480, 2025.
+\end{thebibliography}
+\endgroup
+\end{document}

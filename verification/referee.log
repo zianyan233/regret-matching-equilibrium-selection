@@ -1,0 +1,11 @@
+Z3 version 5.5.0 - 64 bit
+cvc5 1.4.2 with proof and model checking
+Z3 unsat  cvc5 unsat  01  Equilibrium characterization fails in either direction
+Z3 unsat  cvc5 unsat  02  Initial profile illegal, missing support, or already Nash
+Z3 unsat  cvc5 unsat  03  Signed gains fail to enter the invariant from zero
+Z3 unsat  cvc5 unsat  04  Any positive rescaling allows another play or rejects the proposed play
+Z3 unsat  cvc5 unsat  05  Proposed play illegal, exploitable, or breaks the invariant
+Z3 unsat  cvc5 unsat  06  A coordinate can miss its prescribed average limit past the epsilon bound
+Z3 sat    cvc5 sat    07  Control, lower endpoint seed exists
+Z3 sat    cvc5 sat    08  Control, upper endpoint admits a signed regret state
+PASS  six challenges excluded and two controls feasible
